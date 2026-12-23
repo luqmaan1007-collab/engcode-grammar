@@ -1,0 +1,94 @@
+{
+  "name": "ENGCODE",
+  "scopeName": "source.engcode",
+  "fileTypes": ["eng", "engb"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#hex-colors" },
+    { "include": "#numbers" },
+    { "include": "#labels" },
+    { "include": "#registers" },
+    { "include": "#addressing" },
+    { "include": "#assembly-mnemonics" },
+    { "include": "#directives" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.engcode", "match": "^\\s*#.*$" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.engcode",
+          "begin": "\\\"",
+          "end": "\\\"",
+          "patterns": [
+            { "name": "constant.character.escape.engcode", "match": "\\\\\\\\." }
+          ]
+        }
+      ]
+    },
+    "hex-colors": {
+      "patterns": [
+        { "name": "constant.other.color.hex.engcode", "match": "#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})\\b" },
+        { "name": "constant.numeric.hex.engcode", "match": "(?i)\\$[0-9a-f]+" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.engcode", "match": "(?<![\\w$])[-+]?(?:[0-9]+\\.[0-9]+|[0-9]+)(?![\\w])" }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        { "name": "entity.name.label.engcode", "match": "^[A-Za-z_][A-Za-z0-9_]*:" },
+        { "name": "entity.name.label.engcode", "match": "(?i)\\b(?:label|branch|jump)\\s+[A-Za-z_][A-Za-z0-9_]*" }
+      ]
+    },
+    "registers": {
+      "patterns": [
+        { "name": "variable.language.register.engcode", "match": "(?i)\\b(?:D[0-7]|A[0-7]|SP|USP|SSP|PC|SR|CCR|FP[0-7])\\b" }
+      ]
+    },
+    "addressing": {
+      "patterns": [
+        { "name": "constant.other.addressing.engcode", "match": "(?i)(?:#(?:\\$[0-9a-f]+|[0-9]+)|-?\\([Aa][0-7]\\)(?:\\+)?|(?:\\$[0-9a-f]+|[0-9]+)\\([Aa][0-7]\\)|\\b[A-Za-z_][A-Za-z0-9_]*\\([Pp][Cc]\\))" }
+      ]
+    },
+    "assembly-mnemonics": {
+      "patterns": [
+        { "name": "keyword.operator.machine.engcode", "match": "(?i)\\b(?:MOVE(?:A|Q|M)?|LEA|PEA|ADD(?:A|Q|I)?|SUB(?:A|Q|I)?|MULS|MULU|DIVS|DIVU|CMP(?:A|M|I)?|TST|CLR|NEG|AND|OR|EOR|NOT|ASL|ASR|LSL|LSR|ROL|ROR|ROXL|ROXR|BRA|BSR|BEQ|BNE|BGT|BGE|BLT|BLE|BHI|BLS|BCC|BCS|BVC|BVS|DBRA|JMP|JSR|RTS|RTE|NOP|LINK|UNLK|TRAP|RESET|STOP|SWAP|EXT|EXG|MOVEM|MOVEP)\\b" }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        { "name": "keyword.directive.engcode", "match": "(?i)^\\s*\\.(?:text|data|bss|rodata|global|globl|equ|org|align|byte|word|long|ascii|asciz|include|section)\\b" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.engcode", "match": "(?i)^(?:\\s*)(?:use|include|window|canvas|game|multiplayer|room|background|fog|speed|gravity|ground|jump|finish|spawn|objective|model|shard|exit|wall|spike|block|say|ask|if|otherwise|repeat|call|function|type|field|on|move)\\b" },
+        { "name": "keyword.control.flow.engcode", "match": "(?i)\\b(?:finish\\s+(?:if|repeat|function|type)|if\\s+the\\s+answer\\s+is\\s+yes|repeat\\s+[0-9]+\\s+times)\\b" }
+      ]
+    },
+    "types": {
+      "patterns": [
+        { "name": "storage.type.engcode", "match": "(?i)\\b(?:text|number|boolean|integer|decimal|byte|word|long|address)\\b" }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        { "name": "constant.language.boolean.engcode", "match": "(?i)\\b(?:true|false|yes|no|null)\\b" },
+        { "name": "constant.language.condition.engcode", "match": "(?i)\\bthe\\s+answer\\b" },
+        { "name": "entity.name.function.engcode", "match": "(?i)\\b(?:function|call)\\s+([A-Za-z_][A-Za-z0-9_]*)" },
+        { "name": "entity.name.type.engcode", "match": "(?i)\\btype\\s+([A-Za-z_][A-Za-z0-9_]*)" }
+      ]
+    }
+  }
+}
