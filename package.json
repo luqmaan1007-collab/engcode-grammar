@@ -1,0 +1,23 @@
+{
+  "name": "engcode-textmate-grammar",
+  "version": "1.0.0",
+  "private": false,
+  "description": "TextMate syntax grammar for the ENGCODE programming language",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luqmaan1007-collab/engcode-grammar.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "contributes": {
+    "grammars": [
+      {
+        "language": "engcode",
+        "scopeName": "source.engcode",
+        "path": "./ENGCODE.tmLanguage.json"
+      }
+    ]
+  }
+}
