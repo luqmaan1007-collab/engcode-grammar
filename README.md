@@ -10,7 +10,7 @@ A TextMate grammar for **ENGCODE**, including its high-level language syntax and
 | Language | ENGCODE |
 | Scope name | `source.engcode` |
 | File extensions | `.eng`, `.engb` |
-| Grammar file | `ENGCODE.tmLanguage.json` |
+| Grammar file | `grammars/ENGCODE.tmLanguage.json` |
 | License | MIT |
 
 ## Included syntax
